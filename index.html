@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدارات للاستشارات الهندسية | حلول تقنية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-eng: #0f172a;    
+            --accent-gold: #f59e0b;    
+            --light-bg: #f8fafc;
+            --text-main: #334155;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        /* القائمة العلوية */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease-in-out;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 8% !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary-eng);
+            border-right: 4px solid var(--accent-gold);
+            padding-right: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-eng);
+            margin-right: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--accent-gold); }
+
+        /* منطقة الـ Hero */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                        url('https://images.unsplash.com/photo-1503387762-592dea58ea2e?auto=format&fit=crop&q=80&w=1920') no-repeat center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .btn-eng {
+            padding: 15px 35px;
+            background: var(--accent-gold);
+            color: var(--primary-eng);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-eng:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* قسم الخدمات */
+        .services {
+            padding: 100px 8%;
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-eng);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gold);
+            margin: 10px auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .grid-container a { text-decoration: none; color: inherit; }
+
+        .eng-card {
+            background: var(--white);
+            padding: 40px;
+            border-bottom: 4px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.4s;
+            opacity: 0;
+            transform: translateY(20px);
+            height: 100%;
+        }
+
+        .eng-card.reveal { opacity: 1; transform: translateY(0); }
+
+        .eng-card:hover {
+            border-bottom-color: var(--accent-gold);
+            transform: translateY(-10px);
+        }
+
+        /* قسم الخريطة */
+        .location-section {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 450px;
+            border: 5px solid var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        /* زر العودة للأعلى */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--accent-gold);
+            color: var(--primary-eng);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        footer {
+            background: var(--primary-eng);
+            color: var(--white);
+            padding: 50px 8%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<nav id="mainNav">
+    <div class="logo">مدارات للاستشارات الهندسية</div>
+    <div>
+        <a href="#home">الرئيسية</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#location">موقعنا</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>الدقة في التخطيط.. <br> الإبداع في التنفيذ</h1>
+        <p>نقدم حلولاً هندسية متكاملة تدمج بين الكفاءة التقنية والاستدامة المعمارية.</p>
+        <button class="btn-eng" onclick="document.getElementById('services').scrollIntoView()">استعرض خدماتنا</button>
+    </div>
+</section>
+
+<section id="services" class="services">
+    <div class="section-title">
+        <h2>مجالات التميز</h2>
+    </div>
+    <div class="grid-container">
+        <a href="structural.html">
+            <div class="eng-card">
+                <h3>التصميم الإنشائي</h3>
+                <p>دراسات دقيقة وتحليلات إنشائية تضمن أمان واستدامة المنشآت بأعلى المعايير.</p>
+            </div>
+        </a>
+        <a href="management.html">
+            <div class="eng-card">
+                <h3>إدارة المشاريع</h3>
+                <p>نظام إدارة متكامل يضمن الالتزام بالجداول الزمنية والميزانيات المحددة.</p>
+            </div>
+        </a>
+        <a href="consulting.html">
+            <div class="eng-card">
+                <h3>الاستشارات الفنية</h3>
+                <p>حلول هندسية مبتكرة للتحديات التقنية المعقدة في بيئات العمل المختلفة.</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section id="location" class="location-section">
+    <div class="section-title">
+        <h2>أين تجدوننا</h2>
+    </div>
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14510.0!2d39.6!3d24.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sar!2ssa!4v1710000000000" 
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+<button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+<footer>
+    <p>© 2026 جميع الحقوق محفوظة لشركة مدارات للاستشارات الهندسية</p>
+</footer>
+
+<script>
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('mainNav');
+        const btn = document.getElementById("backToTop");
+        if (window.scrollY > 50) { nav.classList.add('scrolled'); } 
+        else { nav.classList.remove('scrolled'); }
+        if (window.scrollY > 400) { btn.style.display = "block"; } 
+        else { btn.style.display = "none"; }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add('reveal'); }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.eng-card').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

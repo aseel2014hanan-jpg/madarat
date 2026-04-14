@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاستشارات الفنية | مدارات للاستشارات الهندسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-eng: #0f172a;
+            --accent-gold: #f59e0b;
+            --light-bg: #f8fafc;
+            --text-main: #334155;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--white); color: var(--text-main); line-height: 1.8; }
+
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 8%; background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: fixed; width: 100%; z-index: 1000;
+        }
+
+        .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary-eng); border-right: 4px solid var(--accent-gold); padding-right: 10px; text-decoration: none; }
+        .back-link { text-decoration: none; color: var(--accent-gold); font-weight: 600; transition: 0.3s; }
+        .back-link:hover { color: var(--primary-eng); }
+
+        /* الهيدر بصورة تعبر عن الاستشارة والتحليل */
+        .page-header {
+            padding: 150px 8% 80px;
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1454165833767-027508496b08?auto=format&fit=crop&q=80&w=1920') no-repeat center/cover;
+            color: var(--white); text-align: center;
+        }
+
+        .page-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .page-header::after { content: ''; display: block; width: 80px; height: 4px; background: var(--accent-gold); margin: 0 auto; }
+
+        .main-content { padding: 80px 8%; display: grid; grid-template-columns: 2fr 1fr; gap: 50px; }
+        .service-details h2 { color: var(--primary-eng); margin-bottom: 20px; font-size: 2rem; }
+        .service-features { list-style: none; margin-top: 30px; }
+        .service-features li { position: relative; padding-right: 30px; margin-bottom: 15px; font-weight: 600; }
+        .service-features li::before { content: '✓'; position: absolute; right: 0; color: var(--accent-gold); font-weight: bold; }
+
+        .sidebar { background: var(--light-bg); padding: 30px; border-radius: 8px; height: fit-content; }
+        .sidebar h3 { color: var(--primary-eng); margin-bottom: 15px; border-bottom: 2px solid var(--accent-gold); padding-bottom: 10px; }
+        .sidebar ul { list-style: none; }
+        .sidebar ul li { margin-bottom: 10px; }
+        .sidebar ul li a { text-decoration: none; color: var(--text-main); transition: 0.3s; }
+        .sidebar ul li a:hover { color: var(--accent-gold); padding-right: 5px; }
+
+        .gallery { padding: 80px 8%; background: var(--light-bg); }
+        .gallery-title { text-align: center; margin-bottom: 40px; color: var(--primary-eng); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .gallery-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: 4px; transition: 0.3s; }
+        .gallery-grid img:hover { transform: scale(1.03); }
+
+        footer { background: var(--primary-eng); color: var(--white); padding: 50px 8%; text-align: center; }
+
+        @media (max-width: 768px) { .main-content { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">مدارات الهندسية</a>
+    <a href="index.html" class="back-link">← العودة للرئيسية</a>
+</nav>
+
+<header class="page-header">
+    <h1>الاستشارات الفنية</h1>
+</header>
+
+<main class="main-content">
+    <div class="service-details">
+        <h2>خبراتنا في خدمتكم</h2>
+        <p>نوفر في مدارات استشارات فنية متخصصة تغطي كافة جوانب المشاريع الهندسية، بدءاً من دراسات الجدوى الأولية وحتى مرحلة التسليم النهائي، لمساعدتكم في اتخاذ قرارات مدروسة ومبنية على أسس علمية.</p>
+        
+        <h2>ما نقدمه في هذا المجال:</h2>
+        <ul class="service-features">
+            <li>دراسات الجدوى الهندسية والتقنية للمشاريع.</li>
+            <li>تقييم وسلامة المنشآت القائمة وتقديم حلول الترميم.</li>
+            <li>مراجعة المخططات الهندسية والتأكد من مطابقتها للأكواد.</li>
+            <li>حل المشكلات الفنية الطارئة أثناء مراحل التنفيذ.</li>
+            <li>تقديم نصائح مهنية حول اختيار المواد والتقنيات الحديثة.</li>
+        </ul>
+    </div>
+
+    <aside class="sidebar">
+        <h3>خدمات أخرى</h3>
+        <ul>
+            <li><a href="structural.html">التصميم الإنشائي</a></li>
+            <li><a href="management.html">إدارة المشاريع</a></li>
+        </ul>
+    </aside>
+</main>
+
+<section class="gallery">
+    <div class="gallery-title"><h2>جلسات نقاش وتحليل فني</h2></div>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=400" alt="استشارة 1">
+        <img src="https://images.unsplash.com/photo-1423592707957-3b212afa6733?auto=format&fit=crop&q=80&w=400" alt="استشارة 2">
+        <img src="https://images.unsplash.com/photo-1507537297325-5bcc75303666?auto=format&fit=crop&q=80&w=400" alt="استشارة 3">
+    </div>
+</section>
+
+<footer><p>© 2026 جميع الحقوق محفوظة لشركة مدارات للاستشارات الهندسية</p></footer>
+
+</body>
+</html>

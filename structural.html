@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التصميم الإنشائي | مدارات للاستشارات الهندسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-eng: #0f172a;    /* كحلي هندسي */
+            --accent-gold: #f59e0b;    /* ذهبي */
+            --light-bg: #f8fafc;
+            --text-main: #334155;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        /* القائمة العلوية البسيطة للصفحات الفرعية */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 8%;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary-eng);
+            border-right: 4px solid var(--accent-gold);
+            padding-right: 10px;
+            text-decoration: none;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--accent-gold);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-eng);
+        }
+
+        /* عنوان الصفحة (Header) */
+        .page-header {
+            padding: 150px 8% 80px;
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), 
+                        url('https://images.unsplash.com/photo-1517089596392-fb9a90211a1e?auto=format&fit=crop&q=80&w=1920') no-repeat center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .page-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-gold);
+            margin: 0 auto;
+        }
+
+        /* المحتوى الأساسي */
+        .main-content {
+            padding: 80px 8%;
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* تقسيم المحتوى لصندوقين: كبير وصغير */
+            gap: 50px;
+        }
+
+        .service-details h2 {
+            color: var(--primary-eng);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .service-details p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .service-features li {
+            position: relative;
+            padding-right: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        /* الجانب الجانبي (Sidebar) */
+        .sidebar {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            color: var(--primary-eng);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            color: var(--accent-gold);
+            padding-right: 5px;
+        }
+
+        /* قسم معرض الصور (اختياري) */
+        .gallery {
+            padding: 80px 8%;
+            background: var(--light-bg);
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-eng);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: var(--primary-eng);
+            color: var(--white);
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        /* التجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">مدارات الهندسية</a>
+    <a href="index.html" class="back-link">← العودة للرئيسية</a>
+</nav>
+
+<header class="page-header">
+    <h1>التصميم الإنشائي</h1>
+</header>
+
+<main class="main-content">
+    <div class="service-details">
+        <h2>رؤيتنا في التصميم</h2>
+        <p>نقدم خدمات تصميم إنشائي متكاملة تدمج بين الأمان المطلق والكفاءة الاقتصادية. فريقنا من المهندسين الإنشائيين ذوي الخبرة يستخدم أحدث البرامج والتقنيات لضمان استدامة منشآتكم.</p>
+        
+        <h2>أبرز مميزات خدماتنا:</h2>
+        <ul class="service-features">
+            <li>تحليل إنشائي متقدم ومعايير أمان عالمية.</li>
+            <li>تحسين استخدام المواد لتقليل التكاليف الإنشائية.</li>
+            <li>تصميم منشآت مقاومة للزلازل والرياح.</li>
+            <li>استشارات فنية دقيقة طوال مراحل التنفيذ.</li>
+            <li>إعداد مخططات إنشائية تفصيلية وواضحة.</li>
+        </ul>
+    </div>
+
+    <aside class="sidebar">
+        <h3>خدمات أخرى</h3>
+        <ul>
+            <li><a href="management.html">إدارة المشاريع</a></li>
+            <li><a href="consulting.html">الاستشارات الفنية</a></li>
+        </ul>
+    </aside>
+</main>
+
+<section class="gallery">
+    <div class="gallery-title">
+        <h2>نماذج من مشاريعنا الإنشائية</h2>
+    </div>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1541976844346-f18aeac57b06?auto=format&fit=crop&q=80&w=400" alt="مشروع 1">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=400" alt="مشروع 2">
+        <img src="https://images.unsplash.com/photo-1590725150836-1d74d52a9b3e?auto=format&fit=crop&q=80&w=400" alt="مشروع 3">
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 جميع الحقوق محفوظة لشركة مدارات للاستشارات الهندسية</p>
+</footer>
+
+</body>
+</html>
